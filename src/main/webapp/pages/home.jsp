@@ -3,9 +3,14 @@
 <c:set var="path" value="${pageContext.request.contextPath}"/>
 <html>
 <head>
-    <title>${title}</title>
+    <title>${home}</title>
 </head>
 <body>
-    <h1>From Home</h1>
+<c:if test="${not empty error}">
+    <div class="alert alert-danger">
+            ${error}
+    </div>
+</c:if>
+<h1>From Home</h1>
 </body>
 </html>
