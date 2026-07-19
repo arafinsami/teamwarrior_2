@@ -4,7 +4,9 @@ import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @WebServlet(urlPatterns = "/startup", loadOnStartup = 1)
 public class StartupServlet extends HttpServlet {
 
@@ -15,6 +17,6 @@ public class StartupServlet extends HttpServlet {
     public void init() throws ServletException {
         super.init();
         jpaConfig.produceEntityManager().close();
-        System.out.println("JPA initialized.");
+        log.info("JPA initialized.");
     }
 }

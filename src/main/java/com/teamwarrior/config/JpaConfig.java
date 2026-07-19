@@ -13,11 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @ApplicationScoped
 public class JpaConfig {
-
     private static final String PERSISTENCE_UNIT = "persistence-unit";
-
-    private final EntityManagerFactory emf =
-            Persistence.createEntityManagerFactory(PERSISTENCE_UNIT);
+    private final EntityManagerFactory emf = Persistence.createEntityManagerFactory(PERSISTENCE_UNIT);
 
     public JpaConfig() {
         log.info("Initializing JPA EntityManagerFactory for persistence unit '{}'", PERSISTENCE_UNIT);

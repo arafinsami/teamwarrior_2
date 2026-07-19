@@ -1,10 +1,10 @@
 package com.teamwarrior.framework.jpa;
 
 import com.teamwarrior.framework.annotation.Pagination;
+import com.teamwarrior.framework.annotation.Transactional;
 import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import java.util.List;
 
@@ -48,11 +48,9 @@ public abstract class AbstractRepository<T, ID> implements JpaRepository<T, ID> 
     @Transactional
     public boolean delete(ID id) {
         T entity = findById(id);
-
         if (entity == null) {
             return false;
         }
-
         entityManager().remove(entity);
         return true;
     }

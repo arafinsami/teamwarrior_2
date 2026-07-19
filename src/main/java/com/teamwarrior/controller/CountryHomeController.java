@@ -1,5 +1,6 @@
 package com.teamwarrior.controller;
 
+import com.teamwarrior.entity.Country;
 import com.teamwarrior.service.CountryService;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -9,6 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.NoArgsConstructor;
 
 import java.io.IOException;
+import java.util.List;
 
 @WebServlet("/")
 @NoArgsConstructor
@@ -17,34 +19,40 @@ public class CountryHomeController extends ApplicationBaseServlet {
     @Inject
     private CountryService countryService;
 
-    private static final int DEFAULT_PAGE = 0;
-    private static final int DEFAULT_SIZE = 10;
+    private static final int PAGE_SIZE = 10;
 
     @Override
     protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
-            throws ServletException, IOException {
-        int page = DEFAULT_PAGE;
-        int size = DEFAULT_SIZE;
+                         HttpServletResponse response) throws ServletException, IOException {
+        int page = 0;
+        String country = request.getParameter("country");
+        String continent = request.getParameter("continent");
         try {
             String pageParam = request.getParameter("page");
-            if (pageParam != null) {
+            if (pageParam != null && !pageParam.isBlank()) {
                 page = Integer.parseInt(pageParam);
             }
-            String sizeParam = request.getParameter("size");
-            if (sizeParam != null) {
-                size = Integer.parseInt(sizeParam);
+            List<Country> countries;
+            long totalRecords;
+            boolean searching = (country != null && !country.trim().isEmpty())
+                    || (continent != null && !continent.trim().isEmpty());
+            if (searching) {
+                countries = countryService.search(country, continent, page, PAGE_SIZE);
+                totalRecords = countryService.countSearch(country, continent);
+            } else {
+                countries = countryService.findAll(page, PAGE_SIZE);
+                totalRecords = countryService.count();
             }
-            request.setAttribute("countries", countryService.findAll(page, size));
+            int totalPages = (int) Math.ceil((double) totalRecords / PAGE_SIZE);
+            request.setAttribute("countries", countries);
+            request.setAttribute("country", country);
+            request.setAttribute("continent", continent);
+            request.setAttribute("currentPage", page);
+            request.setAttribute("totalPages", totalPages);
+            request.setAttribute("totalRecords", totalRecords);
         } catch (NumberFormatException e) {
-            request.setAttribute("error", "Page and size must be valid numbers.");
-        } catch (IllegalArgumentException e) {
-            request.setAttribute("error", e.getMessage());
+            request.setAttribute("error", "Invalid page number.");
         }
-        request.setAttribute("home", "Home Page");
-        request.setAttribute("currentPage", page);
-        request.setAttribute("pageSize", size);
-        request.setAttribute("totalRecords", countryService.count());
         request.getRequestDispatcher("/pages/home.jsp")
                 .forward(request, response);
     }

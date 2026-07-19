@@ -26,7 +26,6 @@ public class PaginationInterceptor {
                         "Size must be greater than zero");
             }
         }
-
         return context.proceed();
     }
 }

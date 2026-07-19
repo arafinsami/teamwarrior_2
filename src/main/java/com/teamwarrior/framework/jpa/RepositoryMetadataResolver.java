@@ -22,17 +22,14 @@ public class RepositoryMetadataResolver {
                         return (Class<T>) resolvedClass;
                     }
                     throw new IllegalStateException(
-                            "Entity type must be a concrete class for "
-                                    + repositoryClass.getName()
+                            "Entity type must be a concrete class for " + repositoryClass.getName()
                     );
                 }
             }
             currentClass = currentClass.getSuperclass();
         }
         throw new IllegalStateException(
-                "Unable to find AbstractRepository<T, ID> in the hierarchy of "
-                        + repositoryClass.getName()
+                "Unable to find AbstractRepository<T, ID> in the hierarchy of " + repositoryClass.getName()
         );
     }
 }
-

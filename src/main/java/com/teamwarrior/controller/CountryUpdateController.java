@@ -12,30 +12,37 @@ import lombok.NoArgsConstructor;
 
 import java.io.IOException;
 
-@WebServlet("/update")
 @NoArgsConstructor
+@WebServlet("/update")
 public class CountryUpdateController extends ApplicationBaseServlet {
 
     @Inject
     private CountryService countryService;
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response) throws ServletException, IOException {
         Long countryId = Long.parseLong(request.getParameter("countryId"));
         Country country = countryService.findById(countryId);
+        if (country == null) {
+            response.sendRedirect(request.getContextPath() + "/");
+            return;
+        }
+        request.setAttribute("pageTitle", "Update Country");
         request.setAttribute("country", country);
         RequestDispatcher dispatcher = request.getRequestDispatcher("/pages/update.jsp");
         dispatcher.forward(request, response);
     }
 
     @Override
-    protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response) throws IOException {
         Country country = Country.builder()
                 .countryId(Long.parseLong(request.getParameter("countryId")))
                 .countryName(request.getParameter("countryName"))
                 .continent(request.getParameter("continent"))
                 .build();
-        countryService.save(country);
-        response.sendRedirect("/");
+        countryService.update(country);
+        response.sendRedirect(request.getContextPath() + "/");
     }
 }

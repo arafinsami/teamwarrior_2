@@ -12,17 +12,23 @@ import lombok.NoArgsConstructor;
 
 import java.io.IOException;
 
-@WebServlet("/details")
 @NoArgsConstructor
+@WebServlet("/details")
 public class CountryDetailsController extends ApplicationBaseServlet {
 
     @Inject
     private CountryService countryService;
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response) throws ServletException, IOException {
         Long countryId = Long.parseLong(request.getParameter("countryId"));
         Country country = countryService.findById(countryId);
+        if (country == null) {
+            response.sendRedirect(request.getContextPath() + "/");
+            return;
+        }
+        request.setAttribute("pageTitle", "Country Details");
         request.setAttribute("country", country);
         RequestDispatcher dispatcher = request.getRequestDispatcher("/pages/details.jsp");
         dispatcher.forward(request, response);

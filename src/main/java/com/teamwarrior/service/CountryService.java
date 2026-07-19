@@ -40,4 +40,12 @@ public class CountryService {
     public Country findByName(String name) {
         return countryRepository.findByName(name);
     }
+
+    public List<Country> search(String country, String continent, int page, int size) {
+        return countryRepository.search(country, continent, page, size);
+    }
+
+    public long countSearch(String country, String continent) {
+        return countryRepository.countSearch(country, continent);
+    }
 }
