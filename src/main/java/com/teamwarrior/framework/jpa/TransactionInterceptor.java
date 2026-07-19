@@ -1,6 +1,7 @@
 package com.teamwarrior.framework.jpa;
 
 import com.teamwarrior.framework.annotation.Transactional;
+import jakarta.annotation.Priority;
 import jakarta.inject.Inject;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Interceptor
 @Transactional
+@Priority(Interceptor.Priority.APPLICATION)
 public class TransactionInterceptor {
 
     @Inject
