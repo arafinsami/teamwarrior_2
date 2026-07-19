@@ -1,9 +1,10 @@
 package com.teamwarrior.query;
 
+import com.teamwarrior.framework.annotation.Transactional;
 import com.teamwarrior.projection.CountryProjection;
 import com.teamwarrior.repository.CountryRepository;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.transaction.Transactional;
+
 import java.util.List;
 import jakarta.persistence.TypedQuery;
 
