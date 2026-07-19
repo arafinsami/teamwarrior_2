@@ -12,27 +12,29 @@ import lombok.NoArgsConstructor;
 
 import java.io.IOException;
 
-@WebServlet("/save")
 @NoArgsConstructor
+@WebServlet("/save")
 public class CountrySaveController extends ApplicationBaseServlet {
 
     @Inject
     private CountryService countryService;
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setAttribute("save_country", "Country Save");
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response) throws ServletException, IOException {
+        request.setAttribute("pageTitle", "Add Country");
         RequestDispatcher dispatcher = request.getRequestDispatcher("/pages/create.jsp");
         dispatcher.forward(request, response);
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response) throws IOException {
         Country country = Country.builder()
                 .countryName(request.getParameter("countryName"))
                 .continent(request.getParameter("continent"))
                 .build();
         countryService.save(country);
-        response.sendRedirect("/");
+        response.sendRedirect(request.getContextPath() + "/");
     }
 }
